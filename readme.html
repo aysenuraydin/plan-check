@@ -1,222 +1,142 @@
-<!doctype html><html lang=tr><meta charset=utf8><title>PlanCheck README</title><base href="file:///Users/aysenuraydin/Documents/GitHub/PlanCheck/"><style>body{font:16px/1.5 -apple-system,Helvetica,Arial;color:#1f2328;max-width:1012px;margin:32px auto;padding:0 32px}a{color:#0969da;text-decoration:none}h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em;margin-top:28px}img{max-width:100%}table{border-collapse:collapse;margin:16px 0}td,th{border:1px solid #d1d9e0;padding:6px 13px}pre{background:#f6f8fa;padding:16px;border-radius:6px;overflow:auto;font-size:13.6px}code{font-family:ui-monospace,Menlo;font-size:.86em;background:#818b981f;padding:.2em .4em;border-radius:6px}pre code{background:none;padding:0}pre.mermaid{background:none;text-align:center}blockquote{border-left:4px solid #e27a45;margin:16px 0;padding:0 16px}hr{border:0;border-top:3px solid #d1d9e0;margin:24px 0}</style><div align="center">
+<div align="center">
 
-<p><a href="https://plancheck.com.tr"><img src="docs/readme/kapak.jpg" alt="PlanCheck: arsadan teslim paftasına, tek projede" width="100%"></a></p>
+<a href="https://plancheck.com.tr"><img src="docs/readme/kapak.jpg" alt="PlanCheck: arsadan teslim paftasına, tek projede" width="100%"></a>
+
 <br>
 
-<p><strong>Mimari projeyi tarayıcıda kuran, çizen, sunan ve yönetmeliğe göre kontrol eden web ve masaüstü uygulaması.</strong></p>
-<p><a href="https://plancheck.com.tr"><img src="https://img.shields.io/badge/canl%C4%B1-plancheck.com.tr-E27A45?style=for-the-badge" alt="Canlı"></a>
-<a href="https://plancheck.com.tr/help"><img src="https://img.shields.io/badge/yard%C4%B1m-merkezi-6F7F96?style=for-the-badge" alt="Yardım"></a></p>
-<p><img src="https://img.shields.io/badge/durum-demo-E8A87C" alt="Durum"> <img src="https://img.shields.io/badge/.NET-9-7C6FA8" alt=".NET"> <img src="https://img.shields.io/badge/React-18-6FA8B8" alt="React"> <img src="https://img.shields.io/badge/TypeScript-5-6F8FB8" alt="TypeScript"> <img src="https://img.shields.io/badge/Electron-33-7F9AA8" alt="Electron"> <img src="https://img.shields.io/badge/backend-GridBase-D98A5F" alt="Backend"></p>
-<p><a href="#neler-yapar">Neler yapar</a> · <a href="#ekranlar">Ekranlar</a> · <a href="#mimari">Mimari</a> · <a href="#kurulum">Kurulum</a> · <a href="#api-u%C3%A7lar%C4%B1">API</a> · <a href="#yol-haritas%C4%B1">Yol haritası</a></p>
+**Mimari projeyi tarayıcıda kuran, çizen, sunan ve yönetmeliğe göre kontrol eden web ve masaüstü uygulaması.**
+
+[![Canlı](https://img.shields.io/badge/canlı-plancheck.com.tr-E27A45?style=for-the-badge)](https://plancheck.com.tr)
+[![Yardım](https://img.shields.io/badge/yardım-merkezi-6F7F96?style=for-the-badge)](https://plancheck.com.tr/help)
+
+![Durum](https://img.shields.io/badge/durum-demo-E8A87C) ![.NET](https://img.shields.io/badge/.NET-9-7C6FA8) ![React](https://img.shields.io/badge/React-18-6FA8B8) ![TypeScript](https://img.shields.io/badge/TypeScript-5-6F8FB8) ![Electron](https://img.shields.io/badge/Electron-33-7F9AA8) ![Backend](https://img.shields.io/badge/backend-GridBase-D98A5F)
+
+[Neler yapar](#neler-yapar) · [Ekranlar](#ekranlar) · [Mimari](#mimari) · [Kurulum](#kurulum) · [API](#api-uçları) · [Yol haritası](#yol-haritası)
+
 </div>
 
-<hr>
-<h2 id="neler-yapar">Neler yapar</h2>
-<p>Bir proje, yedi sekme: <strong>Çizim · Cephe · 3D · Sunum · Kontrol et · Kurallar · Proje</strong>. Mimari modelli projede hepsi aynı modelden beslenir; planda taşınan duvar kesitte, görünüşte ve metrajda da taşınır.</p>
+---
+
+## Neler yapar
+
+Bir proje, yedi sekme: **Çizim · Cephe · 3D · Sunum · Kontrol et · Kurallar · Proje**. Mimari modelli projede hepsi aynı modelden beslenir; planda taşınan duvar kesitte, görünüşte ve metrajda da taşınır.
+
 <table>
 <tr>
 <td width="50%" valign="top">
 <img src="docs/readme/sihirbaz.jpg" alt="Proje sihirbazı ve 3D maket">
-<h3 id="sihirbazla-kur">Sihirbazla kur</h3>
+<h3>Sihirbazla kur</h3>
 Altı adım: Başla, Arsa, Bina, Planlar, Yerleşim, Kontrol ve üret. İmar bilgisi ve kat taslağından plan, kesit, görünüş, vaziyet, detay ve antet çıkar. Sağdaki maket cevaplarla birlikte değişir.
 </td>
 <td width="50%" valign="top">
 <img src="docs/readme/cephe.jpg" alt="Cephe tasarımı sekmesi">
-<h3 id="cepheyi-tasarla">Cepheyi tasarla</h3>
+<h3>Cepheyi tasarla</h3>
 Yüzeye tıkla; taş, ahşap, tuğla, panel ya da cam ver. Kaplama görünüş paftasına, kesitteki katman adına, 3D'ye ve m² metrajına geçer.
 </td>
 </tr>
 <tr>
 <td valign="top">
 <img src="docs/readme/sunum.jpg" alt="Sunum paftası">
-<h3 id="müşteriye-sun">Müşteriye sun</h3>
+<h3>Müşteriye sun</h3>
 Kaplanmış plan, 3D kesit, dış görünüş, oda içi, film ve internetsiz açılan gezinti. Görüntü kullanıcının bilgisayarında hesaplanır; istenirse müşteriye süreli canlı bağlantı verilir.
 </td>
 <td valign="top">
 <img src="docs/readme/kurallar.jpg" alt="Projenin kuralları">
-<h3 id="yönetmeliğe-göre-kontrol-et">Yönetmeliğe göre kontrol et</h3>
+<h3>Yönetmeliğe göre kontrol et</h3>
 DWG / DXF'ten mahal listesi, alanlar, TAKS, KAKS ve öteki ön kontroller; Excel ve PDF rapor. Belediyeye ya da projeye özel değer, dayanağıyla yazılır.
 </td>
 </tr>
 </table>
 
-<h3 id="çıkanlardan-örnekler">Çıkanlardan örnekler</h3>
-<table>
-<thead>
-<tr>
-<th align="center">Renkli kesit</th>
-<th align="center">Renkli görünüş</th>
-<th align="center">Emsal hesabı</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="center"><img src="docs/readme/kesit.jpg" alt="Renkli A-A kesiti"></td>
-<td align="center"><img src="docs/readme/gorunus.jpg" alt="Renkli ön görünüş"></td>
-<td align="center"><img src="docs/readme/emsal.jpg" alt="Emsal hesabı paftası"></td>
-</tr>
-</tbody></table>
-<table>
-<thead>
-<tr>
-<th align="center">3D kat planı</th>
-<th align="center">Oda içi</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="center"><img src="docs/readme/kat-3d.jpg" alt="3D kat planı"></td>
-<td align="center"><img src="docs/readme/salon.jpg" alt="Salon görüntüsü"></td>
-</tr>
-</tbody></table>
-<h3 id="ayrıca">Ayrıca</h3>
-<ul>
-<li><strong>Çizim düzenleyici:</strong> AutoCAD&#39;e benzer komut satırı ve kısaltmalar, layer&#39;lar, ölçü stilleri, referans, ölçekli vektör PDF çıktısı (<code>PLOT</code>).</li>
-<li><strong>Mimari mod:</strong> duvar, kapı, pencere, merdiven, asansör, rampa, çatı, temel, arazi, istinat; çok bloklu projeler.</li>
-<li><strong>İç mekân:</strong> tavan, aydınlatma, perde, kapı ve mobilya renkleri; mahal listesi paftası.</li>
-<li><strong>İncelemeler:</strong> çizimin üstüne not, davet bağlantısı, rapor.</li>
-<li><strong>Çevrimdışı:</strong> web uygulaması ve masaüstü internetsiz de açılır; kayıtlar bağlantı gelince yüklenir.</li>
-</ul>
-<h3 id="ne-ücretsiz">Ne ücretsiz</h3>
-<p>Çizmek ve kaydetmek ücretsizdir. Hak üç işte düşer; her hafta bedava hak verilir. Sayılar Yönetim › Haklar&#39;dan değişir.</p>
-<table>
-<thead>
-<tr>
-<th>İş</th>
-<th align="center">Hak</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Elle çizmek, kaydetmek, PDF / DWG indirmek</td>
-<td align="center">Ücretsiz</td>
-</tr>
-<tr>
-<td>Sihirbaz çizimini ilk kez indirmek (Sunum dahil)</td>
-<td align="center">5</td>
-</tr>
-<tr>
-<td>Elle çizilen projede Sunum dosyalarını ilk kez almak</td>
-<td align="center">3</td>
-</tr>
-<tr>
-<td>Kontrol et › Hesapla (başarıyla bitince)</td>
-<td align="center">1</td>
-</tr>
-</tbody></table>
-<blockquote>
-<p><b>Önemli</b><br>PlanCheck demo sürümündedir ve bir <strong>ön hesap aracıdır</strong>. Sonuçlar resmî onay süreçlerinin yerine geçmez; projenin kontrolü ve sorumluluğu müelliftedir.</p>
-</blockquote>
-<h2 id="ekranlar">Ekranlar</h2>
-<table>
-<thead>
-<tr>
-<th>Ekran</th>
-<th>Adres</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Tanıtım</td>
-<td><a href="https://plancheck.com.tr/landing"><code>/landing</code></a></td>
-</tr>
-<tr>
-<td>Projeler</td>
-<td><code>/draw</code></td>
-</tr>
-<tr>
-<td>Proje sihirbazı</td>
-<td><code>/draw/wizard</code></td>
-</tr>
-<tr>
-<td>Proje (yedi sekme)</td>
-<td><code>/draw/:id</code> · <code>?tab=facade</code>, <code>3d</code>, <code>present</code>, <code>check</code>, <code>rules</code>, <code>project</code></td>
-</tr>
-<tr>
-<td>Projeye eklemeden çizim aç</td>
-<td><code>/cad</code></td>
-</tr>
-<tr>
-<td>İnceleme</td>
-<td><code>/reviews/:id</code></td>
-</tr>
-<tr>
-<td>Görselleştir (istek hazırlar; görsel servisi bağlı değil)</td>
-<td><code>/visualize</code></td>
-</tr>
-<tr>
-<td>Ayarlar: Kurallar, İncelemeler, Layer şablonları, Çevrimdışı</td>
-<td><code>/settings?tab=…</code></td>
-</tr>
-<tr>
-<td>Müşterinin açtığı gezinti (girişsiz)</td>
-<td><code>/view/:token</code></td>
-</tr>
-<tr>
-<td>Satın alımlar · Profil · Destek</td>
-<td><code>/purchase</code> · <code>/profile</code> · <code>/support</code></td>
-</tr>
-<tr>
-<td>Yardım merkezi (girişsiz de açılır)</td>
-<td><a href="https://plancheck.com.tr/help"><code>/help</code></a></td>
-</tr>
-<tr>
-<td>Yönetim (yalnız Admin)</td>
-<td><code>/admin</code></td>
-</tr>
-</tbody></table>
-<p><code>/check</code>, <code>/projects</code>, <code>/start</code> ve <code>/documents</code> eski adreslerdir; yenilerine yönlenir.</p>
-<h2 id="mimari">Mimari</h2>
-<pre class="mermaid">flowchart LR
-  W[&quot;web · React + Vite&lt;br/&gt;düzenleyici, sihirbaz, 3D, Sunum&quot;]
-  D[&quot;desktop · Electron&quot;]
-  A[&quot;PlanCheck.Api&lt;br/&gt;ASP.NET Core 9&quot;]
-  E[&quot;PlanCheck.Engine&lt;br/&gt;DWG okuma, kontroller, rapor&quot;]
-  M[&quot;PlanCheck.Wasm&lt;br/&gt;motorun tarayıcı hâli&quot;]
-  G[(&quot;GridBase&lt;br/&gt;kimlik, tablolar, dosyalar&quot;)]
-  D --&gt; W
-  W --&gt;|çizim, hesap, rapor| A
-  W --&gt;|giriş, proje, dosya| G
-  W -.-&gt;|sıra uzunsa| M
-  A --&gt; E
-  M --&gt; E
-  A --&gt;|token, hak, kayıt| G
-</pre>
-<ul>
-<li><strong>GridBase:</strong> kullanıcılar, projeler, çizim dosyaları ve hak hareketleri burada; PlanCheck&#39;in ayrı veritabanı yok.</li>
-<li><strong>PlanCheck.Api:</strong> GridBase token&#39;ını doğrular, çizimi imzalı linkten indirir, motoru çalıştırır, hakkı düşer. Bakiye kilidi ve hesap kuyruğu bellekte olduğu için <strong>tek kopya</strong> çalışır.</li>
-<li><strong>PlanCheck.Engine:</strong> arayüzden bağımsız. Sıra uzadığında aynı motor WebAssembly olarak tarayıcıda çalışır; hak ve kayıt yine sunucudadır.</li>
-<li><strong>Çizim üretimi:</strong> planlar, kesitler, görünüşler ve paftalar tarayıcıda, TypeScript ile modelden üretilir (<code>web/src/pages/Cad/bim</code>).</li>
-<li><strong>Kurallar veridir:</strong> ölçü ve sınırlar <code>web/src/common/kurallar/liste.json</code> içindedir, koda yazılmaz.</li>
-</ul>
-<table>
-<thead>
-<tr>
-<th>Parça</th>
-<th>Teknoloji</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Motor</td>
-<td>C# / .NET 9, ACadSharp, NetTopologySuite, ClosedXML, QuestPDF, PdfPig</td>
-</tr>
-<tr>
-<td>API</td>
-<td>ASP.NET Core 9</td>
-</tr>
-<tr>
-<td>Arayüz</td>
-<td>React 18, TypeScript, Vite, TanStack Query, reactstrap, Velzon</td>
-</tr>
-<tr>
-<td>Çizim ve 3D</td>
-<td>Kütüphanesiz canvas düzenleyici, three.js, three-gpu-pathtracer</td>
-</tr>
-<tr>
-<td>Masaüstü</td>
-<td>Electron (Mac, Windows, Linux)</td>
-</tr>
-</tbody></table>
+### Çıkanlardan örnekler
+
+| Renkli kesit | Renkli görünüş | Emsal hesabı |
+|:---:|:---:|:---:|
+| <img src="docs/readme/kesit.jpg" alt="Renkli A-A kesiti"> | <img src="docs/readme/gorunus.jpg" alt="Renkli ön görünüş"> | <img src="docs/readme/emsal.jpg" alt="Emsal hesabı paftası"> |
+
+| 3D kat planı | Oda içi |
+|:---:|:---:|
+| <img src="docs/readme/kat-3d.jpg" alt="3D kat planı"> | <img src="docs/readme/salon.jpg" alt="Salon görüntüsü"> |
+
+### Ayrıca
+
+- **Çizim düzenleyici:** AutoCAD'e benzer komut satırı ve kısaltmalar, layer'lar, ölçü stilleri, referans, ölçekli vektör PDF çıktısı (`PLOT`).
+- **Mimari mod:** duvar, kapı, pencere, merdiven, asansör, rampa, çatı, temel, arazi, istinat; çok bloklu projeler.
+- **İç mekân:** tavan, aydınlatma, perde, kapı ve mobilya renkleri; mahal listesi paftası.
+- **İncelemeler:** çizimin üstüne not, davet bağlantısı, rapor.
+- **Çevrimdışı:** web uygulaması ve masaüstü internetsiz de açılır; kayıtlar bağlantı gelince yüklenir.
+
+### Ne ücretsiz
+
+Çizmek ve kaydetmek ücretsizdir. Hak üç işte düşer; her hafta bedava hak verilir. Sayılar Yönetim › Haklar'dan değişir.
+
+| İş | Hak |
+|---|:---:|
+| Elle çizmek, kaydetmek, PDF / DWG indirmek | Ücretsiz |
+| Sihirbaz çizimini ilk kez indirmek (Sunum dahil) | 5 |
+| Elle çizilen projede Sunum dosyalarını ilk kez almak | 3 |
+| Kontrol et › Hesapla (başarıyla bitince) | 1 |
+
+> [!IMPORTANT]
+> PlanCheck demo sürümündedir ve bir **ön hesap aracıdır**. Sonuçlar resmî onay süreçlerinin yerine geçmez; projenin kontrolü ve sorumluluğu müelliftedir.
+
+## Ekranlar
+
+| Ekran | Adres |
+|---|---|
+| Tanıtım | [`/landing`](https://plancheck.com.tr/landing) |
+| Projeler | `/draw` |
+| Proje sihirbazı | `/draw/wizard` |
+| Proje (yedi sekme) | `/draw/:id` · `?tab=facade`, `3d`, `present`, `check`, `rules`, `project` |
+| Projeye eklemeden çizim aç | `/cad` |
+| İnceleme | `/reviews/:id` |
+| Görselleştir (istek hazırlar; görsel servisi bağlı değil) | `/visualize` |
+| Ayarlar: Kurallar, İncelemeler, Layer şablonları, Çevrimdışı | `/settings?tab=…` |
+| Müşterinin açtığı gezinti (girişsiz) | `/view/:token` |
+| Satın alımlar · Profil · Destek | `/purchase` · `/profile` · `/support` |
+| Yardım merkezi (girişsiz de açılır) | [`/help`](https://plancheck.com.tr/help) |
+| Yönetim (yalnız Admin) | `/admin` |
+
+`/check`, `/projects`, `/start` ve `/documents` eski adreslerdir; yenilerine yönlenir.
+
+## Mimari
+
+```mermaid
+flowchart LR
+  W["web · React + Vite<br/>düzenleyici, sihirbaz, 3D, Sunum"]
+  D["desktop · Electron"]
+  A["PlanCheck.Api<br/>ASP.NET Core 9"]
+  E["PlanCheck.Engine<br/>DWG okuma, kontroller, rapor"]
+  M["PlanCheck.Wasm<br/>motorun tarayıcı hâli"]
+  G[("GridBase<br/>kimlik, tablolar, dosyalar")]
+  D --> W
+  W -->|çizim, hesap, rapor| A
+  W -->|giriş, proje, dosya| G
+  W -.->|sıra uzunsa| M
+  A --> E
+  M --> E
+  A -->|token, hak, kayıt| G
+```
+
+- **GridBase:** kullanıcılar, projeler, çizim dosyaları ve hak hareketleri burada; PlanCheck'in ayrı veritabanı yok.
+- **PlanCheck.Api:** GridBase token'ını doğrular, çizimi imzalı linkten indirir, motoru çalıştırır, hakkı düşer. Bakiye kilidi ve hesap kuyruğu bellekte olduğu için **tek kopya** çalışır.
+- **PlanCheck.Engine:** arayüzden bağımsız. Sıra uzadığında aynı motor WebAssembly olarak tarayıcıda çalışır; hak ve kayıt yine sunucudadır.
+- **Çizim üretimi:** planlar, kesitler, görünüşler ve paftalar tarayıcıda, TypeScript ile modelden üretilir (`web/src/pages/Cad/bim`).
+- **Kurallar veridir:** ölçü ve sınırlar `web/src/common/kurallar/liste.json` içindedir, koda yazılmaz.
+
+| Parça | Teknoloji |
+|---|---|
+| Motor | C# / .NET 9, ACadSharp, NetTopologySuite, ClosedXML, QuestPDF, PdfPig |
+| API | ASP.NET Core 9 |
+| Arayüz | React 18, TypeScript, Vite, TanStack Query, reactstrap, Velzon |
+| Çizim ve 3D | Kütüphanesiz canvas düzenleyici, three.js, three-gpu-pathtracer |
+| Masaüstü | Electron (Mac, Windows, Linux) |
+
 <details>
 <summary><b>Klasörler</b></summary>
 
-<pre><code>PlanCheck/
+```
+PlanCheck/
 ├── src/
 │   ├── PlanCheck.Engine/     # Reading, Geometry, Rooms, Analysis, Bim, Documents, Export
 │   ├── PlanCheck.Api/        # Controllers, Services, Auth, DTOs
@@ -233,171 +153,138 @@ DWG / DXF'ten mahal listesi, alanlar, TAKS, KAKS ve öteki ön kontroller; Excel
 ├── desktop/                  # Electron
 ├── deploy/                   # sunucu kurulumu ve yayın betikleri
 └── docs/                     # planlar, kural kaynakları, yapılacaklar
-</code></pre>
+```
+
 </details>
 
-<h2 id="kurulum">Kurulum</h2>
-<p>Gerekenler: .NET 9 SDK, Node 18+ ve bir GridBase projesi (yoksa <a href="#demo-modu">demo modu</a>).</p>
-<pre><code class="language-bash"># 1. Paketler
+## Kurulum
+
+Gerekenler: .NET 9 SDK, Node 18+ ve bir GridBase projesi (yoksa [demo modu](#demo-modu)).
+
+```bash
+# 1. Paketler
 npm --prefix web install
 npm --prefix desktop install        # yalnız masaüstü için
 
 # 2. Ayarlar (git dışı)
 cp web/.env.example web/.env        # GridBase adresi, anon key, proje id
 #    src/PlanCheck.Api/appsettings.Development.json → GridBase:ApiUrl, AnonKey, SecretKey
-</code></pre>
-<p>Sonra her biri ayrı terminalde:</p>
-<pre><code class="language-bash">cd src/PlanCheck.Api &amp;&amp; dotnet run   # API  → http://localhost:5280/api/health
-cd web &amp;&amp; npm run dev                # Web  → http://localhost:5173
-cd desktop &amp;&amp; npm run dev            # Masaüstü (isteğe bağlı; web açık olmalı)
-</code></pre>
-<h3 id="demo-modu">Demo modu</h3>
-<p>GridBase olmadan ekranları görmek için; yalnız <code>npm run dev</code>&#39;de çalışır. <code>web/.env</code> dosyasına <code>VITE_DEMO=true</code>, <code>appsettings.Development.json</code> dosyasına <code>&quot;GridBase&quot;: { &quot;DevSkipAuth&quot;: true }</code> yaz. Projeler bellekte, sayfa içerikleri tarayıcıda tutulur.</p>
+```
+
+Sonra her biri ayrı terminalde:
+
+```bash
+cd src/PlanCheck.Api && dotnet run   # API  → http://localhost:5280/api/health
+cd web && npm run dev                # Web  → http://localhost:5173
+cd desktop && npm run dev            # Masaüstü (isteğe bağlı; web açık olmalı)
+```
+
+### Demo modu
+
+GridBase olmadan ekranları görmek için; yalnız `npm run dev`'de çalışır. `web/.env` dosyasına `VITE_DEMO=true`, `appsettings.Development.json` dosyasına `"GridBase": { "DevSkipAuth": true }` yaz. Projeler bellekte, sayfa içerikleri tarayıcıda tutulur.
+
 <details>
 <summary><b>GridBase'e bağlama</b></summary>
 
-<ol>
-<li><p>GridBase panelinde PlanCheck projesini aç; izinli origin&#39;lere <code>http://localhost:5173</code> ekle, <code>Admin</code> ve <code>PC</code> rollerini oluştur.</p>
-</li>
-<li><p><code>web/.env</code> ve <code>appsettings.Development.json</code> değerlerini doldur. Google girişi isteğe bağlıdır (<code>VITE_GOOGLE_CLIENT_ID</code>).</p>
-</li>
-<li><p>Tabloları ve kovaları kur; tekrar çalıştırmak güvenlidir:</p>
-<pre><code class="language-bash">cd web
-cp .env.secret.example .env.secret   # GRIDBASE_SECRET_KEY=gb_sk_…
-npm run setup
-</code></pre>
-</li>
-</ol>
-<blockquote>
-<p><b>Dikkat</b><br>Secret key (<code>gb_sk_…</code>) yalnız <code>.env.secret</code>&#39;te ve API ayarında durur. <code>web/.env</code> içindeki <code>VITE_</code> değerleri tarayıcıya gider.</p>
-</blockquote>
-<table>
-<thead>
-<tr>
-<th>Rol</th>
-<th>Yetki</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Girişli kullanıcı</td>
-<td>Kendi projeleri</td>
-</tr>
-<tr>
-<td><code>Admin</code></td>
-<td>Yönetim paneli</td>
-</tr>
-<tr>
-<td><code>PC</code></td>
-<td>Site sayfaları, hukuki metinler ve yönetmelik değerleri</td>
-</tr>
-</tbody></table>
+1. GridBase panelinde PlanCheck projesini aç; izinli origin'lere `http://localhost:5173` ekle, `Admin` ve `PC` rollerini oluştur.
+2. `web/.env` ve `appsettings.Development.json` değerlerini doldur. Google girişi isteğe bağlıdır (`VITE_GOOGLE_CLIENT_ID`).
+3. Tabloları ve kovaları kur; tekrar çalıştırmak güvenlidir:
+
+   ```bash
+   cd web
+   cp .env.secret.example .env.secret   # GRIDBASE_SECRET_KEY=gb_sk_…
+   npm run setup
+   ```
+
+> [!WARNING]
+> Secret key (`gb_sk_…`) yalnız `.env.secret`'te ve API ayarında durur. `web/.env` içindeki `VITE_` değerleri tarayıcıya gider.
+
+| Rol | Yetki |
+|---|---|
+| Girişli kullanıcı | Kendi projeleri |
+| `Admin` | Yönetim paneli |
+| `PC` | Site sayfaları, hukuki metinler ve yönetmelik değerleri |
+
 </details>
 
 <details>
 <summary><b>Sorun çıkarsa</b></summary>
 
-<ul>
-<li><p><strong>API&#39;de kod değişti ama yeni uç 404 veriyor:</strong> çalışan API eski derlemedir. Terminal 1&#39;de <code>Ctrl+C</code>, sonra tekrar <code>dotnet run</code>. Arka planda başlatılmış eski bir süreç portu tutuyorsa:</p>
-<pre><code class="language-bash">lsof -iTCP:5280 -sTCP:LISTEN     # PID&#39;i bul
-kill &lt;PID&gt;
-</code></pre>
-</li>
-<li><p><strong>API&#39;yi derlenmiş dosyadan açtıysan</strong> (<code>./bin/Debug/net9.0/PlanCheck.Api</code>), ortamı elle ver; yoksa Production&#39;da açılır, <code>appsettings.Development.json</code> (canlı GridBase adresi, anahtarlar) okunmaz:</p>
-<pre><code class="language-bash">ASPNETCORE_ENVIRONMENT=Development ./bin/Debug/net9.0/PlanCheck.Api --urls http://localhost:5280
-</code></pre>
-</li>
-<li><p><strong>Port 5173 dolu:</strong> başka bir <code>vite</code> açık kalmıştır; <code>lsof -iTCP:5173 -sTCP:LISTEN</code> ile bulup kapat.</p>
-</li>
-<li><p>macOS&#39;ta <code>vite build</code> &quot;Cannot find module @rollup/rollup-darwin-arm64&quot; verirse npm&#39;in bilinen hatasıdır: <code>rm -rf node_modules &amp;&amp; npm install</code>.</p>
-</li>
-</ul>
+- **API'de kod değişti ama yeni uç 404 veriyor:** çalışan API eski derlemedir. Terminal 1'de `Ctrl+C`, sonra tekrar `dotnet run`. Arka planda başlatılmış eski bir süreç portu tutuyorsa:
+
+  ```bash
+  lsof -iTCP:5280 -sTCP:LISTEN     # PID'i bul
+  kill <PID>
+  ```
+
+- **API'yi derlenmiş dosyadan açtıysan** (`./bin/Debug/net9.0/PlanCheck.Api`), ortamı elle ver; yoksa Production'da açılır, `appsettings.Development.json` (canlı GridBase adresi, anahtarlar) okunmaz:
+
+  ```bash
+  ASPNETCORE_ENVIRONMENT=Development ./bin/Debug/net9.0/PlanCheck.Api --urls http://localhost:5280
+  ```
+
+- **Port 5173 dolu:** başka bir `vite` açık kalmıştır; `lsof -iTCP:5173 -sTCP:LISTEN` ile bulup kapat.
+- macOS'ta `vite build` "Cannot find module @rollup/rollup-darwin-arm64" verirse npm'in bilinen hatasıdır: `rm -rf node_modules && npm install`.
+
 </details>
 
-<h3 id="denetimler-ve-yayın">Denetimler ve yayın</h3>
-<pre><code class="language-bash">dotnet test tests/PlanCheck.Engine.Tests
+### Denetimler ve yayın
+
+```bash
+dotnet test tests/PlanCheck.Engine.Tests
 dotnet test tests/PlanCheck.Api.Tests
 cd web
 npm run lint
 npm run help:check                          # eksik / eskimiş yardım yazısı
-npm run cizim:karsilastir -- --yalniz ev_duz   # paftaları son commit&#39;le karşılaştırır (~6 GB bellek; aynı anda tek)
+npm run cizim:karsilastir -- --yalniz ev_duz   # paftaları son commit'le karşılaştırır (~6 GB bellek; aynı anda tek)
 npm run motor                               # tarayıcı motorunu derler
-</code></pre>
-<p>Yayın <code>deploy/deploy.sh</code> ile yapılır (<code>api</code>, <code>web</code>, <code>desktop</code>, <code>env</code>, <code>caddy</code>, <code>ops</code>); ayrıntı betiğin başında.</p>
-<h2 id="api-uçları">API uçları</h2>
-<p>Çoğu uç <code>Authorization: Bearer &lt;GridBase access token&gt;</code> ister; <code>/api/admin/*</code> ayrıca Admin rolü ister.</p>
+```
+
+Yayın `deploy/deploy.sh` ile yapılır (`api`, `web`, `desktop`, `env`, `caddy`, `ops`); ayrıntı betiğin başında.
+
+## API uçları
+
+Çoğu uç `Authorization: Bearer <GridBase access token>` ister; `/api/admin/*` ayrıca Admin rolü ister.
+
 <details>
 <summary><b>Uç grupları</b></summary>
 
-<table>
-<thead>
-<tr>
-<th>Adres</th>
-<th>Ne yapar</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>/api/health</code></td>
-<td>Durum (kimlik istemez)</td>
-</tr>
-<tr>
-<td><code>/api/drawings</code></td>
-<td>Çizim bilgisi, bölümler, hesap kuyruğu (<code>calculate-jobs</code>)</td>
-</tr>
-<tr>
-<td><code>/api/cad</code></td>
-<td>Düzenleyici: açma, kaydetme, şablon, boş çizim</td>
-</tr>
-<tr>
-<td><code>/api/documents</code></td>
-<td>Belge okuma: imar durumu, tapu, kural metni</td>
-</tr>
-<tr>
-<td><code>/api/export</code></td>
-<td>Hesap raporu: Excel, PDF</td>
-</tr>
-<tr>
-<td><code>/api/exports</code> · <code>/api/present-links</code> · <code>/api/view</code></td>
-<td>İndirme ve sunum hakkı, müşteri bağlantısı</td>
-</tr>
-<tr>
-<td><code>/api/projects</code> · <code>/api/evaluations</code> · <code>/api/reviews</code></td>
-<td>Proje açma ve sınırı, hesap kayıtları, incelemeler</td>
-</tr>
-<tr>
-<td><code>/api/credits</code> · <code>/api/wallet</code> · <code>/api/subscription</code></td>
-<td>Hak, çevrimdışı hak, siparişler, abonelik</td>
-</tr>
-<tr>
-<td><code>/api/notifications</code> · <code>/api/support</code> · <code>/api/account</code> · <code>/api/usage</code></td>
-<td>Bildirim, destek, hesap, kullanım</td>
-</tr>
-<tr>
-<td><code>/api/admin/*</code></td>
-<td>Haklar, satışlar, kullanıcılar, destek, duyuru, indirmeler</td>
-</tr>
-</tbody></table>
-<ul>
-<li>Hesap: <code>POST /api/drawings/calculate-jobs</code> iş numarası döner (hak yoksa <strong>402</strong>), sonuç <code>GET …/calculate-jobs/{id}</code> ile izlenir.</li>
-<li>Aynı anda okunan çizim sayısı <code>PlanCheck:MaxConcurrentCalculations</code> (varsayılan 1).</li>
-<li>Dosyalar yalnız <code>GridBase:AllowedFileHosts</code> listesindeki adreslerden indirilir.</li>
-</ul>
+| Adres | Ne yapar |
+|---|---|
+| `/api/health` | Durum (kimlik istemez) |
+| `/api/drawings` | Çizim bilgisi, bölümler, hesap kuyruğu (`calculate-jobs`) |
+| `/api/cad` | Düzenleyici: açma, kaydetme, şablon, boş çizim |
+| `/api/documents` | Belge okuma: imar durumu, tapu, kural metni |
+| `/api/export` | Hesap raporu: Excel, PDF |
+| `/api/exports` · `/api/present-links` · `/api/view` | İndirme ve sunum hakkı, müşteri bağlantısı |
+| `/api/projects` · `/api/evaluations` · `/api/reviews` | Proje açma ve sınırı, hesap kayıtları, incelemeler |
+| `/api/credits` · `/api/wallet` · `/api/subscription` | Hak, çevrimdışı hak, siparişler, abonelik |
+| `/api/notifications` · `/api/support` · `/api/account` · `/api/usage` | Bildirim, destek, hesap, kullanım |
+| `/api/admin/*` | Haklar, satışlar, kullanıcılar, destek, duyuru, indirmeler |
+
+- Hesap: `POST /api/drawings/calculate-jobs` iş numarası döner (hak yoksa **402**), sonuç `GET …/calculate-jobs/{id}` ile izlenir.
+- Aynı anda okunan çizim sayısı `PlanCheck:MaxConcurrentCalculations` (varsayılan 1).
+- Dosyalar yalnız `GridBase:AllowedFileHosts` listesindeki adreslerden indirilir.
+
 </details>
 
-<h2 id="yol-haritası">Yol haritası</h2>
-<ul>
-<li><input checked="" disabled="" type="checkbox"> Çizim düzenleyici, mimari mod, pafta kitabı, PLOT</li>
-<li><input checked="" disabled="" type="checkbox"> Proje sihirbazı ve canlı 3D maket</li>
-<li><input checked="" disabled="" type="checkbox"> Hak sistemi, çevrimdışı çalışma, masaüstü paketleri</li>
-<li><input checked="" disabled="" type="checkbox"> Cephe tasarımı, iç mekân, mahal listesi paftası</li>
-<li><input checked="" disabled="" type="checkbox"> Sunum, film, gezinti ve müşteri bağlantısı</li>
-<li><input disabled="" type="checkbox"> Kart ödemesi (iyzico) ve e-Arşiv fatura</li>
-<li><input disabled="" type="checkbox"> Doğrulanmamış yönetmelik değerlerinin resmî metinle karşılaştırılması</li>
-<li><input disabled="" type="checkbox"> Görselleştir için görsel servisi</li>
-</ul>
-<p>Ayrıntılı liste: <a href="docs/yapilacaklar.md"><code>docs/yapilacaklar.md</code></a></p>
-<hr>
+## Yol haritası
+
+- [x] Çizim düzenleyici, mimari mod, pafta kitabı, PLOT
+- [x] Proje sihirbazı ve canlı 3D maket
+- [x] Hak sistemi, çevrimdışı çalışma, masaüstü paketleri
+- [x] Cephe tasarımı, iç mekân, mahal listesi paftası
+- [x] Sunum, film, gezinti ve müşteri bağlantısı
+- [ ] Kart ödemesi (iyzico) ve e-Arşiv fatura
+- [ ] Doğrulanmamış yönetmelik değerlerinin resmî metinle karşılaştırılması
+- [ ] Görselleştir için görsel servisi
+
+Ayrıntılı liste: [`docs/yapilacaklar.md`](docs/yapilacaklar.md)
+
+---
+
 <div align="center">
 
-<p><strong><a href="https://plancheck.com.tr">plancheck.com.tr</a></strong> · <a href="https://plancheck.com.tr/help">Yardım merkezi</a> · <a href="https://plancheck.com.tr/contact">İletişim</a></p>
+**[plancheck.com.tr](https://plancheck.com.tr)** · [Yardım merkezi](https://plancheck.com.tr/help) · [İletişim](https://plancheck.com.tr/contact)
+
 </div>
-<script type=module>document.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)))?.scrollIntoView()});import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:false,theme:"neutral"});await m.run()</script></html>
