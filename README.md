@@ -11,7 +11,7 @@
 
 ![Durum](https://img.shields.io/badge/durum-demo-E8A87C) ![.NET](https://img.shields.io/badge/.NET-9-7C6FA8) ![React](https://img.shields.io/badge/React-18-6FA8B8) ![TypeScript](https://img.shields.io/badge/TypeScript-5-6F8FB8) ![Electron](https://img.shields.io/badge/Electron-33-7F9AA8) ![Backend](https://img.shields.io/badge/backend-GridBase-D98A5F)
 
-[Neler yapar](#neler-yapar) · [Ekranlar](#ekranlar) · [Mimari](#mimari) · [Kurulum](#kurulum) · [API](#api-uçları) · [Yol haritası](#yol-haritası)
+[Neler yapar](#neler-yapar) · [Ekranlar](#ekranlar) · [Mimari](#mimari) · [Yol haritası](#yol-haritası)
 
 </div>
 
@@ -132,141 +132,8 @@ flowchart LR
 | Çizim ve 3D | Kütüphanesiz canvas düzenleyici, three.js, three-gpu-pathtracer |
 | Masaüstü | Electron (Mac, Windows, Linux) |
 
-<details>
-<summary><b>Klasörler</b></summary>
-
-```
-PlanCheck/
-├── src/
-│   ├── PlanCheck.Engine/     # Reading, Geometry, Rooms, Analysis, Bim, Documents, Export
-│   ├── PlanCheck.Api/        # Controllers, Services, Auth, DTOs
-│   └── PlanCheck.Wasm/       # motorun tarayıcı hâli
-├── tests/                    # PlanCheck.Engine.Tests, PlanCheck.Api.Tests
-├── web/
-│   ├── scripts/              # GridBase kurulumu, çizim karşılaştırma, denetimler
-│   └── src/
-│       ├── pages/Cad/        # düzenleyici; bim/ mimari mod, plot/ çıktı
-│       ├── pages/Draw/       # projeler, Wizard/ sihirbaz
-│       ├── help/             # Yardım merkezi yazıları (Markdown)
-│       ├── motor/ · offline/ # tarayıcıda hesap, çevrimdışı
-│       └── common/kurallar/  # ölçü ve sınırlar
-├── desktop/                  # Electron
-├── deploy/                   # sunucu kurulumu ve yayın betikleri
-└── docs/                     # planlar, kural kaynakları, yapılacaklar
-```
-
-</details>
-
-## Kurulum
-
-Gerekenler: .NET 9 SDK, Node 18+ ve bir GridBase projesi (yoksa [demo modu](#demo-modu)).
-
-```bash
-# 1. Paketler
-npm --prefix web install
-npm --prefix desktop install        # yalnız masaüstü için
-
-# 2. Ayarlar (git dışı)
-cp web/.env.example web/.env        # GridBase adresi, anon key, proje id
-#    src/PlanCheck.Api/appsettings.Development.json → GridBase:ApiUrl, AnonKey, SecretKey
-```
-
-Sonra her biri ayrı terminalde:
-
-```bash
-cd src/PlanCheck.Api && dotnet run   # API  → http://localhost:5280/api/health
-cd web && npm run dev                # Web  → http://localhost:5173
-cd desktop && npm run dev            # Masaüstü (isteğe bağlı; web açık olmalı)
-```
-
-### Demo modu
-
-GridBase olmadan ekranları görmek için; yalnız `npm run dev`'de çalışır. `web/.env` dosyasına `VITE_DEMO=true`, `appsettings.Development.json` dosyasına `"GridBase": { "DevSkipAuth": true }` yaz. Projeler bellekte, sayfa içerikleri tarayıcıda tutulur.
-
-<details>
-<summary><b>GridBase'e bağlama</b></summary>
-
-1. GridBase panelinde PlanCheck projesini aç; izinli origin'lere `http://localhost:5173` ekle, `Admin` ve `PC` rollerini oluştur.
-2. `web/.env` ve `appsettings.Development.json` değerlerini doldur. Google girişi isteğe bağlıdır (`VITE_GOOGLE_CLIENT_ID`).
-3. Tabloları ve kovaları kur; tekrar çalıştırmak güvenlidir:
-
-   ```bash
-   cd web
-   cp .env.secret.example .env.secret   # GRIDBASE_SECRET_KEY=gb_sk_…
-   npm run setup
-   ```
-
-> [!WARNING]
-> Secret key (`gb_sk_…`) yalnız `.env.secret`'te ve API ayarında durur. `web/.env` içindeki `VITE_` değerleri tarayıcıya gider.
-
-| Rol | Yetki |
-|---|---|
-| Girişli kullanıcı | Kendi projeleri |
-| `Admin` | Yönetim paneli |
-| `PC` | Site sayfaları, hukuki metinler ve yönetmelik değerleri |
-
-</details>
-
-<details>
-<summary><b>Sorun çıkarsa</b></summary>
-
-- **API'de kod değişti ama yeni uç 404 veriyor:** çalışan API eski derlemedir. Terminal 1'de `Ctrl+C`, sonra tekrar `dotnet run`. Arka planda başlatılmış eski bir süreç portu tutuyorsa:
-
-  ```bash
-  lsof -iTCP:5280 -sTCP:LISTEN     # PID'i bul
-  kill <PID>
-  ```
-
-- **API'yi derlenmiş dosyadan açtıysan** (`./bin/Debug/net9.0/PlanCheck.Api`), ortamı elle ver; yoksa Production'da açılır, `appsettings.Development.json` (canlı GridBase adresi, anahtarlar) okunmaz:
-
-  ```bash
-  ASPNETCORE_ENVIRONMENT=Development ./bin/Debug/net9.0/PlanCheck.Api --urls http://localhost:5280
-  ```
-
-- **Port 5173 dolu:** başka bir `vite` açık kalmıştır; `lsof -iTCP:5173 -sTCP:LISTEN` ile bulup kapat.
-- macOS'ta `vite build` "Cannot find module @rollup/rollup-darwin-arm64" verirse npm'in bilinen hatasıdır: `rm -rf node_modules && npm install`.
-
-</details>
-
-### Denetimler ve yayın
-
-```bash
-dotnet test tests/PlanCheck.Engine.Tests
-dotnet test tests/PlanCheck.Api.Tests
-cd web
-npm run lint
-npm run help:check                          # eksik / eskimiş yardım yazısı
-npm run cizim:karsilastir -- --yalniz ev_duz   # paftaları son commit'le karşılaştırır (~6 GB bellek; aynı anda tek)
-npm run motor                               # tarayıcı motorunu derler
-```
-
-Yayın `deploy/deploy.sh` ile yapılır (`api`, `web`, `desktop`, `env`, `caddy`, `ops`); ayrıntı betiğin başında.
-
-## API uçları
-
-Çoğu uç `Authorization: Bearer <GridBase access token>` ister; `/api/admin/*` ayrıca Admin rolü ister.
-
-<details>
-<summary><b>Uç grupları</b></summary>
-
-| Adres | Ne yapar |
-|---|---|
-| `/api/health` | Durum (kimlik istemez) |
-| `/api/drawings` | Çizim bilgisi, bölümler, hesap kuyruğu (`calculate-jobs`) |
-| `/api/cad` | Düzenleyici: açma, kaydetme, şablon, boş çizim |
-| `/api/documents` | Belge okuma: imar durumu, tapu, kural metni |
-| `/api/export` | Hesap raporu: Excel, PDF |
-| `/api/exports` · `/api/present-links` · `/api/view` | İndirme ve sunum hakkı, müşteri bağlantısı |
-| `/api/projects` · `/api/evaluations` · `/api/reviews` | Proje açma ve sınırı, hesap kayıtları, incelemeler |
-| `/api/credits` · `/api/wallet` · `/api/subscription` | Hak, çevrimdışı hak, siparişler, abonelik |
-| `/api/notifications` · `/api/support` · `/api/account` · `/api/usage` | Bildirim, destek, hesap, kullanım |
-| `/api/admin/*` | Haklar, satışlar, kullanıcılar, destek, duyuru, indirmeler |
-
-- Hesap: `POST /api/drawings/calculate-jobs` iş numarası döner (hak yoksa **402**), sonuç `GET …/calculate-jobs/{id}` ile izlenir.
-- Aynı anda okunan çizim sayısı `PlanCheck:MaxConcurrentCalculations` (varsayılan 1).
-- Dosyalar yalnız `GridBase:AllowedFileHosts` listesindeki adreslerden indirilir.
-
-</details>
+> [!NOTE]
+> Kaynak kod kapalıdır; bu repo yalnız tanıtım içindir. Uygulamayı [plancheck.com.tr](https://plancheck.com.tr) adresinde deneyebilirsin.
 
 ## Yol haritası
 
