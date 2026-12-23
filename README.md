@@ -279,8 +279,6 @@ Yayın `deploy/deploy.sh` ile yapılır (`api`, `web`, `desktop`, `env`, `caddy`
 - [ ] Doğrulanmamış yönetmelik değerlerinin resmî metinle karşılaştırılması
 - [ ] Görselleştir için görsel servisi
 
-Ayrıntılı liste: [`docs/yapilacaklar.md`](docs/yapilacaklar.md)
-
 ---
 
 <div align="center">
